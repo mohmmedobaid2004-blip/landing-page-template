@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صفحة هبوط — منتج/خدمة</title>
+  <meta name="description" content="قالب صفحة هبوط عربية متجاوبة من ملف واحد HTML/CSS/JS مع أقسام البطل، الميزات، التسعير، الشهادات، الأسئلة الشائعة، والتواصل." />
+  <style>
+    :root{
+      --primary:#3b82f6; /* الأزرق */
+      --primary-600:#2563eb;
+      --primary-700:#1d4ed8;
+      --text:#0f172a;
+      --muted:#475569;
+      --bg:#ffffff;
+      --bg-muted:#f1f5f9;
+      --success:#16a34a;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(2, 6, 23, 0.08);
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,"Noto Sans",sans-serif;background:var(--bg);color:var(--text);scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--container);margin-inline:auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--primary);color:#fff;padding:.9rem 1.2rem;border-radius:999px;border:0;cursor:pointer;font-weight:700;box-shadow:var(--shadow);transition:.2s}
+    .btn:hover{background:var(--primary-600);transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+    .btn-outline:hover{background:var(--primary);color:#fff}
+    .badge{display:inline-block;padding:.35rem .7rem;border-radius:999px;background:var(--bg-muted);color:var(--muted);font-size:.85rem}
+
+    /* Header */
+    header{position:sticky;top:0;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(10px);z-index:20;border-bottom:1px solid #e2e8f0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900}
+    .logo-mark{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 180deg at 50% 50%, var(--primary), var(--primary-700));box-shadow:var(--shadow)}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);font-weight:600}
+    nav a:hover{color:var(--primary-700)}
+    .hamburger{display:none;background:none;border:0;font-size:1.6rem}
+
+    /* Hero */
+    .hero{padding:64px 0 32px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+    .headline{font-size:clamp(28px, 3.5vw, 46px);line-height:1.15;margin:0 0 14px}
+    .sub{color:var(--muted);font-size:1.05rem;margin:0 0 22px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+    .kpi{background:var(--bg-muted);padding:14px;border-radius:14px;text-align:center}
+    .kpi strong{font-size:1.4rem}
+    .mock{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #e2e8f0}
+    .mock .bar{display:flex;gap:6px;padding:10px;background:#e2e8f0}
+    .mock .dot{width:10px;height:10px;border-radius:50%;background:#94a3b8}
+
+    /* Logos */
+    .logos{padding:18px 0 8px}
+    .logos .row{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:center;opacity:.7}
+    .logo-svg{aspect-ratio:5/1;border:1px dashed #e2e8f0;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#94a3b8}
+
+    /* Features */
+    .section{padding:64px 0}
+    .section h2{font-size:clamp(22px, 2.6vw, 34px);margin:0 0 10px}
+    .section p.lead{color:var(--muted);margin:0 0 28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .icon{width:42px;height:42px;border-radius:10px;background:var(--bg-muted);display:grid;place-items:center;font-weight:900}
+
+    /* Video */
+    .video{border-radius:var(--radius);overflow:hidden;border:1px solid #e2e8f0;box-shadow:var(--shadow);aspect-ratio:16/9;background:#000}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price-card{border:2px solid #e2e8f0;border-radius:24px;padding:22px;background:#fff;box-shadow:var(--shadow)}
+    .price-card.popular{border-color:var(--primary)}
+    .price{font-size:2rem;font-weight:900;margin:8px 0}
+    .features{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{background:var(--bg-muted);border:1px solid #e2e8f0;border-radius:18px;padding:18px}
+    .quote p{margin:0 0 12px}
+
+    /* FAQ */
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    details{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px}
+    details[open]{border-color:var(--primary)}
+    summary{cursor:pointer;font-weight:700}
+    summary::-webkit-details-marker{display:none}
+
+    /* CTA strip */
+    .cta-strip{background:linear-gradient(135deg, var(--primary), var(--primary-700));color:#fff;border-radius:24px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea,select{width:100%;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit}
+    input:focus,textarea:focus{outline:2px solid var(--primary);border-color:var(--primary)}
+
+    /* Footer */
+    footer{padding:36px 0;border-top:1px solid #e2e8f0;color:#64748b}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .logos .row{grid-template-columns:repeat(3,1fr)}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .pricing{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .faq{grid-template-columns:1fr}
+      .cta-strip{flex-direction:column;text-align:center}
+      nav ul{display:none;position:absolute;top:60px;right:16px;left:16px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+      nav ul.open{display:grid}
+      .hamburger{display:block}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo" aria-label="الشعار">
+        <div class="logo-mark" aria-hidden="true"></div>
+        <span>براندك</span>
+      </div>
+      <nav>
+        <button class="hamburger" aria-label="افتح القائمة" id="menuBtn">☰</button>
+        <ul id="menu">
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+          <li><a href="#contact">تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">منتج جديد ✨</span>
+        <h1 class="headline">ضاعف نتائجك مع صفحة هبوط ذكية تُحوّل الزوّار إلى عملاء</h1>
+        <p class="sub">قالب خفيف وسريع، متجاوب بالكامل، ومهيّأ للسيو. عدّل النصوص خلال دقائق وابدأ الحملة الآن.</p>
+        <div class="cta">
+          <a href="#pricing" class="btn">ابدأ الآن مجانًا</a>
+          <a href="#features" class="btn btn-outline">تعرّف أكثر</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><strong>+120%</strong><div>تحسين التحويل</div></div>
+          <div class="kpi"><strong>0.9s</strong><div>زمن التحميل</div></div>
+          <div class="kpi"><strong>95</strong><div>درجة الأداء</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="mock" aria-label="معاينة الواجهة">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <img src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e2e8f0'/><stop offset='1' stop-color='%23f8fafc'/></linearGradient></defs><rect width='1200' height='700' fill='url(%23g)'/><rect x='60' y='60' width='1080' height='180' rx='20' fill='%23ffffff' stroke='%23cbd5e1'/><rect x='90' y='90' width='500' height='24' rx='8' fill='%231d4ed8'/><rect x='90' y='130' width='700' height='18' rx='8' fill='%2394a3b8'/><rect x='60' y='270' width='520' height='320' rx='20' fill='%23ffffff' stroke='%23cbd5e1'/><rect x='600' y='270' width='520' height='320' rx='20' fill='%23ffffff' stroke='%23cbd5e1'/><rect x='90' y='580' width='1020' height='40' rx='12' fill='%233b82f6'/></svg>" alt="معاينة" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logos -->
+  <section class="logos">
+    <div class="container">
+      <div class="row">
+        <div class="logo-svg">LOGO</div>
+        <div class="logo-svg">LOGO</div>
+        <div class="logo-svg">LOGO</div>
+        <div class="logo-svg">LOGO</div>
+        <div class="logo-svg">LOGO</div>
+        <div class="logo-svg">LOGO</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>كل ما تحتاجه للانطلاق بسرعة</h2>
+      <p class="lead">هيكل واضح، سرعة عالية، وأدوات لبناء الثقة وزيادة التحويل.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>أداء فائق</h3>
+          <p>كود نظيف وخفيف يضمن تحميلًا سريعًا وتجربة سلسة على كل الأجهزة.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>تصميم متجاوب</h3>
+          <p>يظهر بشكل رائع على الهاتف، التابلت، والكمبيوتر دون أي تعديلات إضافية.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔍</div>
+          <h3>جاهز للسيو</h3>
+          <p>وسوم ميتا سليمة وبنية عنوانين تساعدك على الظهور في نتائج البحث.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛠️</div>
+          <h3>سهل التخصيص</h3>
+          <p>متغيرات CSS للألوان والخطوط مع أقسام قابلة للإضافة والحذف بسرعة.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔒</div>
+          <h3>نماذج آمنة</h3>
+          <p>تحقق أساسي من المدخلات وتوافق جيد مع مزودي البريد والنماذج.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📈</div>
+          <h3>تحويل أعلى</h3>
+          <p>أزرار دعوة للإجراء واضحة، وقسم شهادات وثقة يعززان قرار الشراء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video / Demo -->
+  <section class="section">
+    <div class="container">
+      <div class="video" aria-label="فيديو توضيحي">
+        <iframe width="100%" height="100%" src="" title="فيديو توضيحي" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <h2>خطط أسعار مرنة تناسبك</h2>
+      <p class="lead">ابدأ بخطة مجانية وطور لاحقًا متى احتجت.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <span class="badge">مجاني</span>
+          <h3>البدء</h3>
+          <div class="price">$0</div>
+          <ul class="features">
+            <li>قسم بطل + ميزتان</li>
+            <li>تخصيص الألوان</li>
+            <li>دعم عبر البريد خلال 48 ساعة</li>
+          </ul>
+          <div style="margin-top:14px"><a href="#contact" class="btn btn-outline">جرّب الآن</a></div>
+        </div>
+        <div class="price-card popular">
+          <span class="badge">الأكثر شيوعًا</span>
+          <h3>احترافي</h3>
+          <div class="price">$29</div>
+          <ul class="features">
+            <li>كل أقسام القالب</li>
+            <li>نماذج جاهزة وFAQ</li>
+            <li>تحديثات مدى الحياة</li>
+          </ul>
+          <div style="margin-top:14px"><a href="#contact" class="btn">ابدأ الاحترافي</a></div>
+        </div>
+        <div class="price-card">
+          <span class="badge">شركات</span>
+          <h3>مؤسسي</h3>
+          <div class="price">$99</div>
+          <ul class="features">
+            <li>ترخيص متعدد المشاريع</li>
+            <li>دعم أولوية</li>
+            <li>جلسة إرشاد 30 دقيقة</li>
+          </ul>
+          <div style="margin-top:14px"><a href="#contact" class="btn btn-outline">تواصل للشراء</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <h2>ماذا يقول مستخدمونا</h2>
+      <p class="lead">قصص نجاح حقيقية من رواد أعمال ومسوقين.</p>
+      <div class="testimonials">
+        <div class="quote">
+          <p>"أطلقنا حملتنا خلال يومين فقط وزادت التسجيلات 70%!"</p>
+          <div class="badge">ريم — مؤسسة متجر رقمي</div>
+        </div>
+        <div class="quote">
+          <p>"السرعة والتصميم المتجاوب جعلت الإعلانات تؤدي بشكل أفضل."</p>
+          <div class="badge">محمد — مسوّق أداء</div>
+        </div>
+        <div class="quote">
+          <p>"التخصيص كان سهل جدًا، غيرت الألوان والنصوص خلال دقائق."</p>
+          <div class="badge">سارة — مطوّرة واجهات</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h2>الأسئلة الشائعة</h2>
+      <div class="faq">
+        <details>
+          <summary>هل القالب متوافق مع جميع المتصفحات؟</summary>
+          <div>نعم، يعتمد على HTML5/CSS3 وJavaScript قياسي، ويعمل على المتصفحات الحديثة.</div>
+        </details>
+        <details>
+          <summary>هل أستطيع تغيير الألوان والخطوط بسهولة؟</summary>
+          <div>نعم، عبر متغيرات CSS في بداية الملف (<code>:root</code>).</div>
+        </details>
+        <details>
+          <summary>كيف أستقبل رسائل نموذج التواصل؟</summary>
+          <div>اربط النموذج بمزود مثل Formspree أو Backend بسيط لديك، الحقول مُهيأة.</div>
+        </details>
+        <details>
+          <summary>هل القالب مناسب للسيو؟</summary>
+          <div>نعم، مع وسم العناوين ووصف الميتا وأداء عالٍ.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA strip -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-strip">
+        <div>
+          <h3 style="margin:0 0 6px">جاهز للانطلاق؟</h3>
+          <p style="margin:0">ابدأ باستخدام القالب اليوم وخصصه لعلامتك خلال دقائق.</p>
+        </div>
+        <a href="#contact" class="btn" aria-label="ابدأ الآن">ابدأ الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>تواصل معنا</h2>
+      <p class="lead">سنرد عليك خلال 24 ساعة.</p>
+      <form id="contactForm" novalidate>
+        <div class="grid-3" style="grid-template-columns:1fr 1fr 1fr">
+          <div>
+            <label for="name">الاسم</label>
+            <input id="name" name="name" type="text" placeholder="اسمك الكامل" required />
+          </div>
+          <div>
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="topic">الموضوع</label>
+            <select id="topic" name="topic">
+              <option value="demo">طلب تجربة</option>
+              <option value="pricing">استفسار أسعار</option>
+              <option value="support">دعم فني</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="msg">رسالتك</label>
+          <textarea id="msg" name="message" rows="5" placeholder="اكتب رسالتك هنا" required></textarea>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <input type="checkbox" id="agree" required />
+          <label for="agree">أوافق على سياسة الخصوصية</label>
+        </div>
+        <button class="btn" type="submit">إرسال</button>
+        <div id="formStatus" role="status" aria-live="polite" style="margin-top:10px"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> براندك — جميع الحقوق محفوظة</div>
+      <div style="display:flex;gap:14px">
+        <a href="#">الخصوصية</a>
+        <a href="#">الشروط</a>
+        <a href="#">الدعم</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // سنة ديناميكية
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // قائمة الهاتف
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn?.addEventListener('click', ()=> menu.classList.toggle('open'));
+
+    // تحقق بسيط للنموذج + رسالة نجاح تجريبية
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name').trim();
+      const email = data.get('email').trim();
+      const message = data.get('message').trim();
+      if(!name || !email || !message || !form.agree.checked){
+        status.textContent = 'يرجى تعبئة جميع الحقول والموافقة على السياسة.';
+        status.style.color = 'var(--warning)';
+        return;
+      }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!emailOk){
+        status.textContent = 'صيغة البريد الإلكتروني غير صحيحة.';
+        status.style.color = 'var(--danger)';
+        return;
+      }
+      // هنا اربط الطلب بباك-إندك أو مزود نماذج (fetch ...)
+      status.textContent = '✅ تم الإرسال بنجاح! سنعود إليك قريبًا.';
+      status.style.color = 'var(--success)';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
